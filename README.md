@@ -1,55 +1,56 @@
-# THE WORLD TODAY — 3 DEC 2026
+# THE WORLD TODAY — EVENING EDITION, 4 DEC 2026
 
 [![make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/soundnesskhusus/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/soundnesskhusus/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-![THE WORLD TODAY — 3 DEC 2026](entry.png)
+![THE WORLD TODAY — EVENING EDITION, 4 DEC 2026](entry.png)
 
-One page, six stories: the world as reported on **Thursday, 3 December
-2026**. Russian strikes kill 25 across Ukraine, Houthi missile debris
-hits a Riyadh office tower, Denmark joins the French nuclear shield,
-South Korea's top court upholds the ex-first lady's five-year term,
-Nepal declares 3,915 flood missing dead, and the US proposes its first
-definition of ultra-processed foods.
+One page, six stories: the world as reported on **Friday, 4 December
+2026**. Edmundo González returns to Venezuela after 27 months in
+exile, a fire kills five at Russia's Sarov nuclear centre, Bitcoin
+nears $50,000, a fake Macron–Burnham transcript sparks a diplomatic
+row, the UN still has no new chief, and a man declared dead in 1999
+is detained in Ingushetia.
 
 ## The six stories
 
-1. **Russian strikes kill 25 across Ukraine**: a missile hits a Kyiv
-   shopping mall and the German embassy is damaged, as NATO warns the
-   war risks spreading beyond Ukraine.
-2. **Houthi missile debris hits Riyadh tower**: four people are hurt
-   as debris from an intercepted missile falls on an office tower in
-   the capital's Olaya district.
-3. **Denmark joins French nuclear shield**: Copenhagen signs a
-   declaration of intent on nuclear deterrence with Paris as US ties
-   fray and Russian sabotage spreads across Europe.
-4. **Ex-first lady's 5-year term upheld**: South Korea's Supreme
-   Court confirms the sentence for Kim Keon Hee over luxury gifts
-   given for political favours.
-5. **Nepal declares 3,915 flood missing dead**: the toll from
-   August's glacial flood reaches 5,366, three months after the
-   Bhotekoshi valley disaster.
-6. **US proposes first definition of ultra-processed foods**:
-   Washington moves to define the foods at the centre of a health
-   debate.
+1. **González comes home after 27 months in exile**: Edmundo
+   González lands at Maiquetía on a flight from Spain, greeted by
+   María Corina Machado and cheering supporters.
+2. **Fire at nuclear centre kills five**: a munitions-line blast
+   sparks a fire at Russia's main nuclear weapons centre in Sarov;
+   no fissile material was hit and radiation is normal.
+3. **Bitcoin nears $50,000 in 28-month low**: down about 15% in two
+   days on AI and quantum fears, with record $4bn losses on Thursday.
+4. **Fake transcript row escalates**: Britain's ambassador calls the
+   alleged Macron–Burnham call "fake" in Moscow; France summons a
+   Russian diplomat.
+5. **Still no new UN chief as deadline nears**: deadlock on a
+   successor to Guterres, whose term ends 31 December; Grynspan
+   leads 11–4, blocked by two vetoes.
+6. **Declared dead in 1999 — detained in 2026**: the FSB detains
+   ex-district chief Amerkhan Izmailov, declared dead in 1999 after
+   a 1996 shooting.
 
 ## How it works
 
-`draw.py` paints the front page with PIL — a navy masthead with a
-gold rule, one wide lead card, a two-by-two grid of story cards and
-a bottom strip, each scene drawn from plain shapes — and writes
-`entry.png` (1024x1024 RGB). `main.py` renders the page twice in
-memory, checks the two renders are byte-identical, writes the file
-to `MAKEFUN_OUTPUT_DIR` (or `/output`) and re-reads it to prove it
-landed intact as a whole 1024x1024 RGB PNG under the 1 MiB cap.
+`draw.py` paints the front page with PIL — a teal masthead, one wide
+lead card with a scene banner, two rows of two cards with scene
+thumbnails, and a bottom strip, each scene drawn from plain shapes —
+and writes `entry.png` (1024x1024 RGB). `main.py` is stdlib-only: it
+verifies the pre-built PNG (signature, chunk CRCs, IHDR, IDAT
+inflate), copies the exact bytes to `MAKEFUN_OUTPUT_DIR` (or
+`/output`), sets the copy to mode 0644, and re-reads it to prove it
+landed intact and byte-identical.
 
 ```sh
 python3 draw.py          # renders entry.png
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py   # renders + delivers
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py   # verifies + delivers
 ```
 
 ## Sources
 
-Reuters (Ukraine, Riyadh, Denmark, Seoul), AFP (Nepal). Every story
-was first reported on 3 December 2026.
+AP (Caracas, United Nations), Reuters (Sarov, Bitcoin, transcript
+row), CoinDesk (Bitcoin), Izvestia (Ingushetia). Every story was
+first reported on 4 December 2026.
